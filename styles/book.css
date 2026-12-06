@@ -1,0 +1,776 @@
+/* ============================================================================
+   The Regional Surf Books — print stylesheet
+   11 × 8.5 in landscape, typeset by paged.js.
+
+   Every page in this book is a designed object rather than a column of flowing
+   text, so each one is an exactly page-sized <section> and the @page margin is
+   zero. That makes full-bleed photography trivial and keeps type on a predictable
+   grid; paged.js still owns pagination, page counters, crop marks and bleed.
+   ========================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap');
+
+/* --- Page geometry ------------------------------------------------------- */
+
+@page {
+  size: 11in 8.5in;
+  margin: 0;
+  bleed: 3mm;
+  marks: crop cross;
+}
+
+:root {
+  --page-w: 11in;
+  --page-h: 8.5in;
+
+  /* Margins live inside the section, not on @page. The outer edge is wider
+     than the spine edge so the book opens with air on the trimmed side. */
+  --m-top: 13mm;
+  --m-bottom: 12mm;
+  --m-outer: 17mm;
+  --m-spine: 20mm;
+
+  --ink: #101c24;
+  --ink-soft: #46545e;
+  --ink-faint: #7b8790;
+  --paper: #f6f2ea;
+  --paper-warm: #efe8db;
+  --rule: #c8bfb0;
+  --sea: #2a5f73;
+  --sea-pale: #8fb2be;
+  --sand: #d8c7a3;
+  --accent: #bc512c;
+
+  --serif: 'Spectral', Georgia, 'Times New Roman', serif;
+  --sans: 'IBM Plex Sans Condensed', 'Helvetica Neue', Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  font-family: var(--serif);
+  color: var(--ink);
+  background: #8d8a84;
+}
+
+body {
+  margin: 0;
+  font-size: 9.6pt;
+  line-height: 1.5;
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+/* --- The sheet ----------------------------------------------------------- */
+
+.sheet {
+  position: relative;
+  width: var(--page-w);
+  height: var(--page-h);
+  overflow: hidden;
+  background: var(--paper);
+  break-after: page;
+  break-inside: avoid;
+}
+
+.sheet:last-child { break-after: auto; }
+
+/* A full-bleed page must let its photograph run past the trim into the 3 mm
+   bleed, so those pages do not clip. Everything on them is absolutely
+   positioned and bounded, so nothing else can escape. Text pages keep the clip,
+   and the PDF stage reports anything that hits it. */
+.sheet:has(.bleed) { overflow: visible; }
+
+/* Recto (right-hand) pages carry the spine on the left; verso the reverse.
+   The page plan guarantees which side each template lands on. */
+.sheet--pad {
+  padding: var(--m-top) var(--m-outer) var(--m-bottom) var(--m-spine);
+}
+.sheet--pad-verso {
+  padding: var(--m-top) var(--m-spine) var(--m-bottom) var(--m-outer);
+}
+
+.sheet--dark {
+  background: #0b1419;
+  color: #fff;
+}
+
+/* --- Typography ---------------------------------------------------------- */
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.012em;
+}
+
+p { margin: 0 0 0.62em; orphans: 2; widows: 2; }
+p:last-child { margin-bottom: 0; }
+
+.label {
+  font-family: var(--sans);
+  font-size: 6.6pt;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.rule {
+  height: 0;
+  border: 0;
+  border-top: 0.5pt solid var(--rule);
+  margin: 0;
+}
+
+.rule--heavy { border-top-width: 1.6pt; border-top-color: var(--ink); }
+
+.drop::first-letter {
+  float: left;
+  font-size: 3.05em;
+  line-height: 0.82;
+  padding: 0.06em 0.09em 0 0;
+  font-weight: 400;
+  color: var(--sea);
+}
+
+/* --- Running furniture --------------------------------------------------- */
+
+.folio {
+  position: absolute;
+  bottom: 7mm;
+  font-family: var(--sans);
+  font-size: 7pt;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+}
+.folio--outer-right { right: var(--m-outer); }
+.folio--outer-left { left: var(--m-outer); }
+
+.runhead {
+  position: absolute;
+  top: 7mm;
+  font-family: var(--sans);
+  font-size: 6.6pt;
+  font-weight: 500;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.runhead--right { right: var(--m-outer); }
+.runhead--left { left: var(--m-outer); }
+
+/* --- Full-bleed photography ---------------------------------------------- */
+
+.bleed {
+  position: absolute;
+  inset: -3mm;           /* cover the bleed area, not just the trim */
+  width: calc(100% + 6mm);
+  height: calc(100% + 6mm);
+  object-fit: cover;
+  object-position: center;
+}
+
+.bleed--top { object-position: center 28%; }
+
+/* A scrim keeps overprinted type legible without flattening the photograph. */
+.scrim {
+  position: absolute;
+  inset: -3mm;
+  background: linear-gradient(
+    to top,
+    rgba(8, 16, 21, 0.86) 0%,
+    rgba(8, 16, 21, 0.62) 22%,
+    rgba(8, 16, 21, 0.12) 48%,
+    rgba(8, 16, 21, 0) 70%
+  );
+}
+
+.scrim--left {
+  background: linear-gradient(
+    to right,
+    rgba(8, 16, 21, 0.88) 0%,
+    rgba(8, 16, 21, 0.55) 34%,
+    rgba(8, 16, 21, 0.05) 62%,
+    rgba(8, 16, 21, 0) 80%
+  );
+}
+
+.plate-caption {
+  position: absolute;
+  bottom: 6mm;
+  right: var(--m-outer);
+  max-width: 78mm;
+  font-family: var(--sans);
+  font-size: 5.8pt;
+  line-height: 1.42;
+  letter-spacing: 0.03em;
+  text-align: right;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.plate-caption--dark { color: var(--ink-faint); text-align: left; left: var(--m-spine); right: auto; }
+
+/* --- Cover --------------------------------------------------------------- */
+
+.cover-type {
+  position: absolute;
+  left: var(--m-spine);
+  bottom: 18mm;
+  right: var(--m-outer);
+  color: #fff;
+}
+.cover-series {
+  font-family: var(--sans);
+  font-size: 7.4pt;
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 6mm;
+}
+.cover-title {
+  font-size: 92pt;
+  font-weight: 300;
+  letter-spacing: -0.028em;
+  line-height: 0.86;
+}
+.cover-sub {
+  margin-top: 5mm;
+  font-size: 14pt;
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+/* --- Title and front matter ---------------------------------------------- */
+
+.title-grid {
+  display: grid;
+  grid-template-columns: 1fr 86mm;
+  gap: 16mm;
+  height: 100%;
+  align-content: center;
+}
+.title-main { align-self: center; }
+.title-word {
+  font-size: 76pt;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 0.88;
+}
+.title-rule { margin: 7mm 0; }
+.title-sub { font-size: 13pt; font-style: italic; font-weight: 300; color: var(--ink-soft); }
+.title-meta { font-family: var(--sans); font-size: 7.4pt; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-faint); margin-top: 11mm; }
+
+.halftitle {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+.halftitle-word {
+  font-family: var(--sans);
+  font-size: 9pt;
+  font-weight: 500;
+  letter-spacing: 0.72em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  text-indent: 0.72em;
+}
+
+/* --- Contents ------------------------------------------------------------ */
+
+.contents-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 18mm;
+  margin-top: 9mm;
+}
+.toc-chapter { break-inside: avoid; margin-bottom: 7mm; }
+.toc-chapter-title { font-size: 15pt; font-weight: 500; margin-bottom: 1mm; }
+.toc-chapter-sub { font-size: 8.2pt; font-style: italic; color: var(--ink-soft); margin-bottom: 2.5mm; }
+.toc-line {
+  display: flex;
+  align-items: baseline;
+  gap: 2mm;
+  font-size: 8.6pt;
+  padding: 0.7mm 0;
+  border-bottom: 0.3pt solid rgba(200, 191, 176, 0.5);
+}
+.toc-line__name { white-space: nowrap; }
+.toc-line__dots { flex: 1; border-bottom: 0.4pt dotted var(--rule); transform: translateY(-2px); }
+.toc-line__tier { font-family: var(--sans); font-size: 5.8pt; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); }
+.toc-line__page { font-family: var(--sans); font-size: 7.6pt; color: var(--ink-soft); min-width: 5mm; text-align: right; }
+
+/* --- Chapter openers ----------------------------------------------------- */
+
+.chapter-type {
+  position: absolute;
+  left: var(--m-spine);
+  bottom: 16mm;
+  right: 70mm;
+  color: #fff;
+}
+.chapter-number {
+  font-family: var(--sans);
+  font-size: 7pt;
+  font-weight: 500;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.66);
+  margin-bottom: 4mm;
+}
+.chapter-title { font-size: 54pt; font-weight: 300; letter-spacing: -0.025em; line-height: 0.92; }
+.chapter-sub { margin-top: 3mm; font-size: 12pt; font-style: italic; font-weight: 300; color: rgba(255, 255, 255, 0.82); }
+.chapter-epigraph {
+  margin-top: 7mm;
+  padding-top: 5mm;
+  border-top: 0.5pt solid rgba(255, 255, 255, 0.3);
+  font-size: 9.4pt;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.5;
+  max-width: 108mm;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* --- Chapter map page ---------------------------------------------------- */
+
+.map-page {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 7mm;
+  height: 100%;
+  min-height: 0;
+}
+.map-page__map {
+  position: relative;
+  background: #eee7da;
+  border: 0.5pt solid var(--rule);
+  overflow: hidden;
+}
+.map-page__map .map { width: 100%; height: 100%; display: block; }
+.map-page__side {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 0 9mm;
+  height: 62mm;
+  overflow: hidden;
+}
+.map-intro { font-size: 8.4pt; line-height: 1.52; margin-top: 3mm; }
+.map-key { }
+.map-key__cols { columns: 2; column-gap: 7mm; }
+.map-key__row { display: flex; align-items: baseline; gap: 2mm; font-size: 7.6pt; padding: 0.6mm 0; }
+.map-key__num { font-family: var(--sans); font-size: 6.6pt; color: var(--accent); min-width: 4mm; }
+
+/* --- Feature spread: left plate ------------------------------------------ */
+
+.feature-plate__type {
+  position: absolute;
+  left: var(--m-outer);
+  bottom: 15mm;
+  right: 24mm;
+  color: #fff;
+}
+.feature-eyebrow {
+  font-family: var(--sans);
+  font-size: 6.6pt;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.68);
+  margin-bottom: 3.5mm;
+}
+.feature-name { font-size: 46pt; font-weight: 300; letter-spacing: -0.025em; line-height: 0.94; }
+.feature-standfirst {
+  margin-top: 4mm;
+  font-size: 10.4pt;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.46;
+  max-width: 112mm;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* --- Feature spread: right detail page ----------------------------------- */
+
+.detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr 62mm;
+  grid-template-rows: auto 1fr auto;
+  gap: 0 8mm;
+  height: 100%;
+  min-height: 0;
+}
+.detail__head {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  height: 20mm;
+  margin-bottom: 4mm;
+}
+.detail__title { font-size: 20pt; font-weight: 500; letter-spacing: -0.015em; }
+.detail__where { font-family: var(--sans); font-size: 7pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); margin-top: 1.5mm; }
+.detail__body {
+  grid-column: 1 / 3;
+  grid-row: 2;
+  columns: 2;
+  column-gap: 8mm;
+  column-fill: balance;
+  font-size: 9.1pt;
+  line-height: 1.58;
+  min-height: 0;
+  overflow: hidden;
+}
+.detail__body h4 {
+  font-family: var(--sans);
+  font-size: 6.4pt;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 3.5mm 0 1.2mm;
+}
+.detail__body > *:first-child { margin-top: 0; }
+.detail__side {
+  grid-column: 3;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 4mm;
+  min-height: 0;
+  overflow: hidden;
+}
+/* Never shrink to fit. A squashed map is worse than a dropped one, and the
+   budgeter in the template is what decides which blocks appear. */
+.detail__side > *,
+.standard__side > * { flex: 0 0 auto; }
+
+/* The record, set as a wide strip across the foot of a feature page. */
+.detail__strip {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  height: 40mm;
+  margin-top: 5mm;
+  overflow: hidden;
+}
+.detail__strip .panel__rows {
+  columns: 4;
+  column-gap: 8mm;
+}
+.detail__strip .panel__row { break-inside: avoid; }
+
+/* --- Data panel ---------------------------------------------------------- */
+
+.panel { border-top: 1.6pt solid var(--ink); padding-top: 2.5mm; }
+.panel__title {
+  font-family: var(--sans);
+  font-size: 6.4pt;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  margin-bottom: 2mm;
+}
+.panel__rows { }
+.panel__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 3mm;
+  align-items: baseline;
+  padding: 0.75mm 0;
+  border-bottom: 0.3pt solid rgba(200, 191, 176, 0.55);
+  font-size: 7.8pt;
+}
+.panel__row:last-child { border-bottom: 0; }
+.panel__key {
+  font-family: var(--sans);
+  font-size: 6.4pt;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+.panel__val { text-align: right; }
+.panel__val--strong { font-weight: 500; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 1.2mm; margin-top: 2mm; }
+.tag {
+  font-family: var(--sans);
+  font-size: 6.2pt;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.7mm 1.6mm;
+  border: 0.4pt solid var(--rule);
+  border-radius: 1mm;
+  color: var(--ink-soft);
+}
+.tag--danger { border-color: rgba(188, 81, 44, 0.5); color: var(--accent); }
+.tag--quality { border-color: var(--sea); color: var(--sea); background: rgba(42, 95, 115, 0.07); }
+
+/* --- Diagrams ------------------------------------------------------------ */
+
+.rose { display: block; width: 100%; max-width: 42mm; margin: 0 auto; }
+.bar { display: block; width: 100%; height: auto; }
+.profile { display: block; width: 100%; height: auto; }
+.chart { display: block; width: 100%; height: auto; }
+
+.rose-label,
+.map-place,
+.map-spot-label,
+.map-scale-label,
+.map-north-label,
+.bar-label,
+.chart-label,
+.chart-value {
+  font-family: var(--sans);
+  fill: var(--ink-soft);
+}
+.rose-label { font-size: 6px; font-weight: 600; letter-spacing: 0.08em; text-anchor: middle; }
+.map-place { font-size: 6.4px; fill: var(--ink-soft); }
+.map-spot-label { font-size: 7px; font-weight: 600; text-anchor: middle; fill: var(--ink); letter-spacing: 0.02em; }
+.map-spot-label.is-highlight { fill: var(--accent); }
+.map-scale-label { font-size: 5.6px; text-anchor: middle; letter-spacing: 0.1em; }
+.map-north-label { font-size: 6.4px; font-weight: 600; text-anchor: middle; }
+.bar-label { font-size: 5.2px; font-weight: 600; letter-spacing: 0.12em; }
+.bar-label--end { text-anchor: end; }
+.bar-label--mid { text-anchor: middle; fill: var(--sea); }
+.chart-label { font-size: 7px; }
+.chart-value { font-size: 6.4px; font-weight: 600; fill: var(--ink-faint); }
+
+.diagram { }
+.diagram__title {
+  font-family: var(--sans);
+  font-size: 6.2pt;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 1.5mm;
+}
+.diagram__note { font-size: 7.2pt; font-style: italic; line-height: 1.4; color: var(--ink-soft); margin-top: 1.5mm; }
+
+.locale-map {
+  position: relative;
+  height: 38mm;
+  background: #eee7da;
+  border: 0.5pt solid var(--rule);
+  overflow: hidden;
+}
+.locale-map .map { width: 100%; height: 100%; display: block; }
+
+/* --- Area note ----------------------------------------------------------- */
+
+.area {
+  background: var(--paper-warm);
+  padding: 3mm 3.5mm;
+  border-left: 1.6pt solid var(--sea);
+  break-inside: avoid;
+}
+.detail__body .area,
+.standard__body .area { margin-top: 3.5mm; }
+.area__title { font-size: 9.6pt; font-weight: 500; margin-bottom: 1mm; }
+.area__meta { font-family: var(--sans); font-size: 6.2pt; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 2mm; }
+.area__text { font-size: 7.9pt; line-height: 1.52; color: var(--ink-soft); }
+
+/* --- Standard spot page -------------------------------------------------- */
+
+.standard {
+  display: grid;
+  grid-template-columns: 1.32fr 1fr;
+  grid-template-rows: 70mm 1fr;
+  gap: 6mm 9mm;
+  height: 100%;
+  min-height: 0;
+}
+.standard__photo {
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  overflow: hidden;
+  background: #dcd5c7;
+}
+.standard__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.standard__head { grid-column: 2; grid-row: 1; align-self: end; }
+.standard__name { font-size: 27pt; font-weight: 300; letter-spacing: -0.022em; line-height: 1; }
+.standard__where { font-family: var(--sans); font-size: 6.8pt; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-faint); margin-top: 2mm; }
+.standard__standfirst { margin-top: 3mm; font-size: 9.4pt; font-style: italic; font-weight: 300; line-height: 1.46; color: var(--ink-soft); }
+.standard__body { grid-column: 1; grid-row: 2; min-height: 0; overflow: hidden; font-size: 8.5pt; line-height: 1.55; columns: 2; column-gap: 7mm; }
+.standard__body h4 {
+  font-family: var(--sans);
+  font-size: 6.2pt;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 3mm 0 1mm;
+}
+.standard__body > *:first-child { margin-top: 0; }
+.standard__side {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5mm;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* --- Gazetteer ----------------------------------------------------------- */
+
+.gazetteer { display: flex; flex-direction: column; height: 100%; }
+.gazetteer__head { margin-bottom: 5mm; }
+.gazetteer__title { font-size: 19pt; font-weight: 300; letter-spacing: -0.015em; }
+.gazetteer__intro { font-size: 8.4pt; font-style: italic; color: var(--ink-soft); margin-top: 1.5mm; max-width: 150mm; }
+.gazetteer__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--gaz-cols, 3), 1fr);
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: 8mm 9mm;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.gaz { display: flex; flex-direction: column; break-inside: avoid; }
+.gaz__photo {
+  position: relative;
+  height: var(--gaz-photo, 44mm);
+  overflow: hidden;
+  background: #dcd5c7;
+  margin-bottom: 2.5mm;
+}
+.gaz__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gaz__name { font-size: 12pt; font-weight: 500; letter-spacing: -0.01em; line-height: 1.1; }
+.gaz__where { font-family: var(--sans); font-size: 6pt; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-faint); margin: 1mm 0 1.5mm; }
+.gaz__text { font-size: 8pt; line-height: 1.48; color: var(--ink-soft); margin-bottom: 2mm; }
+.gaz__stats { margin-top: auto; border-top: 0.5pt solid var(--rule); padding-top: 1.5mm; }
+.gaz__stat { display: flex; justify-content: space-between; gap: 2mm; font-size: 6.8pt; padding: 0.3mm 0; }
+.gaz__stat dt { font-family: var(--sans); font-size: 5.8pt; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-faint); }
+.gaz__stat dd { margin: 0; text-align: right; }
+
+/* --- Region intro / statistics ------------------------------------------- */
+
+.intro {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 14mm;
+  height: 100%;
+}
+.intro__lead { font-size: 10.6pt; line-height: 1.58; }
+.intro__lead .big {
+  font-size: 15pt;
+  font-weight: 300;
+  line-height: 1.34;
+  margin-bottom: 4mm;
+  display: block;
+  color: var(--ink);
+}
+.intro__stats { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm 7mm; align-content: start; }
+.stat { }
+.stat__num { font-size: 30pt; font-weight: 300; line-height: 0.92; letter-spacing: -0.03em; color: var(--sea); }
+.stat__label { font-family: var(--sans); font-size: 6.2pt; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); margin-top: 1.5mm; }
+.charts { margin-top: 6mm; display: grid; gap: 4mm; }
+
+/* --- Back matter --------------------------------------------------------- */
+
+.backmatter { height: 100%; display: flex; flex-direction: column; }
+.backmatter__title { font-size: 22pt; font-weight: 300; letter-spacing: -0.02em; margin-bottom: 2mm; }
+.backmatter__body { columns: 3; column-gap: 9mm; font-size: 7.4pt; line-height: 1.5; color: var(--ink-soft); margin-top: 5mm; }
+.backmatter__body h4 {
+  font-family: var(--sans);
+  font-size: 6.2pt;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 3mm 0 1mm;
+  break-after: avoid;
+}
+.backmatter__body > *:first-child { margin-top: 0; }
+.credit-line { margin-bottom: 1.6mm; break-inside: avoid; }
+.credit-line strong { font-weight: 500; color: var(--ink); }
+/* A full archive URL has no break opportunities and would otherwise push the
+   multi-column box wider than the page. */
+.credit-url { display: block; overflow-wrap: anywhere; font-size: 6.2pt; color: var(--ink-faint, #777); }
+
+.colophon {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 4mm;
+}
+.colophon__text { max-width: 128mm; font-size: 8.4pt; line-height: 1.6; color: var(--ink-soft); }
+
+/* --- Screen preview ------------------------------------------------------ */
+
+@media screen {
+  body { background: #8d8a84; }
+  .pagedjs_pages { padding: 24px 0; }
+  .pagedjs_page {
+    margin: 0 auto 18px;
+    box-shadow: 0 6px 26px rgba(0, 0, 0, 0.42);
+    background: var(--paper);
+  }
+}
+
+/* --- Secret spots --------------------------------------------------------- */
+
+.secret__intro {
+  font-size: 9pt;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 150mm;
+  margin-top: 4mm;
+}
+.secret__list {
+  columns: var(--secret-cols, 3);
+  column-gap: 11mm;
+  list-style: none;
+  margin: 8mm 0 0;
+  padding: 0;
+}
+.secret__entry {
+  break-inside: avoid;
+  padding: 0 0 3.4mm;
+  margin-bottom: 3.4mm;
+  border-bottom: 0.5pt solid var(--rule);
+}
+.secret__name {
+  font-size: 13.5pt;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.secret__facts {
+  font-family: var(--sans);
+  font-size: 6pt;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-top: 1.2mm;
+  line-height: 1.5;
+}
+.secret__facts--none { font-style: normal; opacity: 0.75; }
+.secret__heading {
+  font-family: var(--sans);
+  font-size: 5.8pt;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sea);
+  margin: 2.4mm 0 0.8mm;
+}
+.secret__text { font-size: 8pt; line-height: 1.5; color: var(--ink-soft); margin: 0; }
+.secret__source {
+  margin-top: 7mm;
+  font-size: 7pt;
+  line-height: 1.5;
+  color: var(--ink-faint);
+  max-width: 150mm;
+}

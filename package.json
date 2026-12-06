@@ -1,0 +1,23 @@
+{
+  "name": "surfbook",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Pipeline that turns the surf-server spot dataset into regional coffee-table books, typeset with paged.js.",
+  "scripts": {
+    "build": "node pipeline/run.mjs",
+    "extract": "node pipeline/01-extract.mjs",
+    "clean": "node pipeline/02-clean.mjs",
+    "enrich": "node pipeline/03-enrich.mjs",
+    "imagery": "node pipeline/04-imagery.mjs",
+    "maps": "node pipeline/05-maps.mjs",
+    "render": "node pipeline/06-render.mjs",
+    "pdf": "node pipeline/07-pdf.mjs"
+  },
+  "dependencies": {
+    "he": "^1.2.0",
+    "pagedjs": "^0.4.3",
+    "puppeteer-core": "^23.11.1",
+    "sharp": "^0.33.5"
+  }
+}

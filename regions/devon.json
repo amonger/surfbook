@@ -1,0 +1,276 @@
+{
+  "id": "devon",
+  "title": "Devon",
+  "subtitle": "A surf atlas of the two coasts",
+  "series": "The Regional Surf Books",
+  "edition": "First edition",
+  "colophonNote": "Spot records are drawn from a community surf database, their descriptions rewritten for this edition. Area notes come from Wikipedia; photographs from Wikimedia Commons, under the licences credited on each plate.",
+  "source": {
+    "geopathPrefixes": [
+      "/spot/Europe/UK/Devon_North/",
+      "/spot/Europe/UK/Devon_South/"
+    ]
+  },
+  "bounds": {
+    "comment": "Devon county envelope, from Marsland Mouth on the Cornish border round to the Dorset border at Lyme Bay. Spots outside it are reported by the clean stage as suspected mis-filings.",
+    "north": 51.26,
+    "south": 50.18,
+    "west": -4.6,
+    "east": -2.88
+  },
+  "placeContext": [
+    "Devon",
+    "Exmoor",
+    "Dartmoor",
+    "South Hams",
+    "Torbay"
+  ],
+  "additionalSpots": [
+    {
+      "id": "wannasurf-greencliff-abbotsham",
+      "name": "Greencliff and Abbotsham Cliff",
+      "geopath": "/spot/Europe/UK/Devon_North/greencliffabbotsham_cliff",
+      "source": {
+        "url": "https://web.archive.org/web/20090327054407/http://www.wannasurf.com/spot/Europe/UK/Devon_North/greencliffabbotsham_cliff/index.html",
+        "note": "Recorded on a community surf site in the capture of 27 March 2009 as “Greencliff+Abbotsham cliff”, but absent from the dataset snapshot. That page carries no position, so the one used here is derived: the nearest point of coastline to Abbotsham, on the shore between Westward Ho! and Buck’s Mill where the directions place it.",
+        "retrieved": "2026-12-06",
+        "derivation": "DERIVED, not from the source: the archived page says 'GPS coordinates not set!'. Taken as the nearest OSM coastline vertex to Abbotsham village (OSM place node, 51.0165 N 4.2479 W), 1,876 m to its north-west. Cross-checks: the shore faces WNW there and the recorded swell window is NW/W/SW; the point falls 3.3 km south of Westward Ho! and 6.8 km north of Buck's Mill, which is where the access note puts it."
+      },
+      "lat": 51.02691,
+      "long": -4.268972,
+      "overview_description": "This is very East Coast in appearance. It is pretty bleak and a weird place to have so close to us here. It is a bitch to find and if you get in trouble you will be doing it by yourself.",
+      "general_description": "Go check it, The best waves in the S.W. RIGHTHANDERS TOO!!",
+      "tips_description": "This area is like a very large beach like watergate except the beach is boulder based and there is a very large undulating wave cut platform which is exposed at low tide. As this is covered the reef will start to work in different ways, there are choices of numerous A frame peaks as well as left and right point breaks there are all sorts of peaks from the dangerous spitters to the fat dross. This place is well worth a look just to see it happen. It is quite sheltered but picks up a lot of swell nonetheless. The abrupt finish of the platform means the waves come in with power and speed and at high tide there is a boulder closeout to contend with.",
+      "access_description": "Park in Westward HO! and try to walk southerly along the shore for about as long as it takes to see an epic wave of your choice. Alternatively get a map and work your way to Greencliff farm in Greencliff near Abbotsham. Follow the coast path until you strike gold.",
+      "wave_quality": "Regional Classic",
+      "experience": "all surfers",
+      "frequency": "regular",
+      "wave_type": "reef-rocky",
+      "wave_direction": "right and left",
+      "spot_bottom": "reef (coral,sharp rocks etc..) with sand",
+      "wave_length_normal": "short (<50m)",
+      "wave_length_best": "long (150 to 300 m)",
+      "good_swell_direction": [
+        "NorthWest",
+        "West",
+        "SouthWest"
+      ],
+      "good_wind_direction": [
+        "SouthEast",
+        "East",
+        "NorthEast"
+      ],
+      "starts_working_at": "",
+      "holds_up_to": "",
+      "best_tide": "mid and high tide",
+      "movement": "rising tide",
+      "distance": "day trip",
+      "spot_access_time": "good walk (15-30 mn)",
+      "easy_to_find": "easy to find",
+      "public_access": "public access",
+      "special_access": "Don't know",
+      "week_crowd": "ok",
+      "weekend_crowd": "ok",
+      "power": [
+        "hollow",
+        "fast",
+        "powerful",
+        "ordinary",
+        "fun",
+        "ledgey"
+      ],
+      "dangers": [
+        "rocks",
+        "nudist colony (France only!)"
+      ],
+      "webcam_url": ""
+    },
+    {
+      "id": "wannasurf-clovelly",
+      "name": "Clovelly",
+      "geopath": "/spot/Europe/UK/Devon_North/clovelly",
+      "source": {
+        "note": "Recorded on a community surf site but absent from the dataset snapshot. The archived page carries no position; the coordinate here was supplied by the author.",
+        "retrieved": "2026-12-06"
+      },
+      "lat": 51.001349,
+      "long": -4.398711,
+      "overview_description": "Last didch attempt if everything else is totally out of control. It breaks so rarely youre going to have to be commited and lucky to get it on. So good luck if you do.",
+      "general_description": "A lovely little village. With a pretty decent wave but because of the inconsistency you cant really base your surfing around it.",
+      "tips_description": "This Left used to be one of the best kept secrets in North Devon. Very hard to catch when its on and if there's been an obvious swell coming in dont be suprised to get some grief from the locals. If u can get any waves from them as the standard can be very high. When it gets big, which ive never seen, you have to get in from the side but that really is a once in a decade chance.",
+      "access_description": "Drive from Bude to Barstable on the A39 and about 1/2 way find clovelly cross and take the turn to Clovelly.You will have to park in the expensive car park and then have a long walk down the hill. You should see the Left breaking right in front of the rocks, not for the faint hearted, often a good 2 ft smaller than Bucks Mills, this shows just how big it has to be for it to work. Hardly ever works and often is screwed up by winds making a really cold nasty experience. At some states of tide a good right albeit a little short breaks off some rocks. This maxes out quickly but offers small barrels. Needs a munting swell to make anything happen.",
+      "wave_quality": "Normal",
+      "experience": "Experienced surfers",
+      "frequency": "Rarely break (5day/year)",
+      "wave_type": "Point-break",
+      "wave_direction": "Left",
+      "spot_bottom": "Flat rocks",
+      "wave_length_normal": "Normal (50 to 150m)",
+      "wave_length_best": "Short (< 50m)",
+      "good_swell_direction": [
+        "NorthWest",
+        "West"
+      ],
+      "good_wind_direction": [
+        "SouthEast"
+      ],
+      "starts_working_at": "3m-3.5m / 10ft-12ft",
+      "holds_up_to": "4m+ / 12ft",
+      "best_tide": "Low tide only",
+      "movement": "Rising and falling tides",
+      "distance": "Day trip",
+      "spot_access_time": "Long walk (>30 mn)",
+      "easy_to_find": "OK",
+      "public_access": "Public access",
+      "special_access": "Paddle > 20mn or Boat",
+      "week_crowd": "Few surfers",
+      "weekend_crowd": "Few surfers",
+      "power": [
+        "Hollow",
+        "Powerful",
+        "Fun"
+      ],
+      "dangers": [
+        "Rips / undertow",
+        "Rocks",
+        "Localism"
+      ],
+      "webcam_url": ""
+    }
+  ],
+  "secretSpots": [
+    {
+      "name": "Fremington Quay",
+      "geopath": "/spot/Europe/UK/Devon_North/fremington_quay"
+    },
+    {
+      "name": "Grunta, Morte Point",
+      "geopath": "/spot/Europe/UK/Devon_North/grunta_morte_point"
+    },
+    {
+      "name": "Hartland Quay",
+      "geopath": "/spot/Europe/UK/Devon_North/hartland_quay"
+    },
+    {
+      "name": "Lee Bay",
+      "geopath": "/spot/Europe/UK/Devon_North/lee_bay"
+    },
+    {
+      "name": "Lester Point",
+      "geopath": "/spot/Europe/UK/Devon_North/lester_point"
+    },
+    {
+      "name": "Oyster Falls",
+      "geopath": "/spot/Europe/UK/Devon_North/oyster_falls"
+    },
+    {
+      "name": "Skateparks Left",
+      "geopath": "/spot/Europe/UK/Devon_North/skateparks_left"
+    },
+    {
+      "name": "Speke's Mill",
+      "geopath": "/spot/Europe/UK/Devon_North/spekes_mill"
+    },
+    {
+      "name": "Taw Bore",
+      "geopath": "/spot/Europe/UK/Devon_North/taw_bore"
+    },
+    {
+      "name": "Umberleigh River Wave",
+      "geopath": "/spot/Europe/UK/Devon_North/umberleigh_river_wave"
+    }
+  ],
+  "secretSpotsNote": "Named in the region's own spot index but absent from the dataset this book is built from, with no description recovered for them yet. One name was truncated in the index and is given as far as it recorded it.",
+  "exclude": [
+    {
+      "id": "3604",
+      "reason": "Porlock Weir is in Somerset, not Devon — the name says so."
+    },
+    {
+      "id": "31775",
+      "reason": "Whitsand Bay is in Cornwall, west of the Tamar."
+    }
+  ],
+  "mergeGroups": [
+    {
+      "keep": "38955",
+      "absorb": [
+        "38913"
+      ],
+      "reason": "Duplicate entry for Thurlestone, 160 m apart; 'Thurlsestone' is a misspelling."
+    }
+  ],
+  "renames": {
+    "3609": "Woolacombe Bay",
+    "43676": "Wild Pear Beach",
+    "33449": "Noah's Right",
+    "3596": "Boneyard, Exmouth",
+    "3592": "Challaborough",
+    "3600": "Combesgate Beach"
+  },
+  "chapters": [
+    {
+      "id": "north",
+      "title": "The North Coast",
+      "subtitle": "Lynmouth to the Hartland shore",
+      "match": [
+        "Devon_North"
+      ],
+      "order": "east-to-west",
+      "epigraph": "Atlantic swell arrives here unfiltered, funnelled into the Bristol Channel and ground against some of the largest tidal ranges in Europe.",
+      "intro": "North Devon faces the open Atlantic across the mouth of the Bristol Channel, and it is the only stretch of the English coast that reliably receives groundswell at surfable size through the year. The coast divides into three characters. In the east, below Exmoor, the cliffs plunge straight into deep water and the breaks are concealed boulder points that need a very large swell to wrap in at all. The centre is the famous part: the long sand of Woolacombe, Putsborough, Saunton and Croyde, backed by dunes, with a reef at Croyde's northern corner that is spoken of in the same breath as anywhere in Britain. West of the Taw and Torridge estuaries the coast hardens again into the pebble ridge at Westward Ho! and then the remote, rarely-surfed slate ledges of the Hartland peninsula."
+    },
+    {
+      "id": "south",
+      "title": "The South Coast",
+      "subtitle": "The Channel shore, Beer to the Avon",
+      "match": [
+        "Devon_South"
+      ],
+      "order": "east-to-west",
+      "epigraph": "A coast of patience. It sleeps for weeks, then a deep Atlantic low pushes swell up the Channel and the sandbars wake for a day.",
+      "intro": "The south coast is the other Devon: softer, warmer, and on most days flat. It is shielded from the Atlantic by Cornwall and from the north by the whole width of the county, so it works only on a long-period south-westerly or on a Channel windswell generated close to hand. What it offers in exchange is quality when it does arrive. The estuary sandbars of the Avon and the Erme at Bantham, Challaborough and Mothecombe form fast, shallow banks that break with far more intent than their setting suggests, and the whole coast is offshore in the prevailing south-westerly gales that blow out the north. Further east, around Torbay and the red cliffs of Exmouth and Beer, the surf is more occasional still, and the pleasure is as much the going as the waves."
+    }
+  ],
+  "tiers": {
+    "comment": "Target counts per tier. Omit 'feature' to scale it with the spot count. 'standard': \"rest\" gives a page to everything left. 'gazetteer': false means no thumbnail section at all — every spot gets its own page, however thin the record. featureIds / gazetteerIds force an individual decision. featureSpacingKm stops two spreads landing on the same headland, so it must be small enough to leave genuinely separate neighbouring bays alone.",
+    "feature": 6,
+    "standard": "rest",
+    "gazetteer": false,
+    "featureIds": [],
+    "gazetteerIds": [],
+    "featureSpacingKm": 0.8
+  },
+  "imagery": {
+    "searchRadiusM": 2500,
+    "fallbackRadiusM": 6000,
+    "perSpot": 4
+  },
+  "maps": {
+    "comment": "Coastline is fetched once from OpenStreetMap for this envelope and cached.",
+    "coastlineBounds": {
+      "north": 51.45,
+      "south": 50.05,
+      "west": -4.75,
+      "east": -2.75
+    },
+    "localeSpanKm": 7,
+    "chapterPadKm": 12
+  },
+  "acknowledgedPairs": [
+    {
+      "ids": [
+        "3588",
+        "13996"
+      ],
+      "note": "Bantham beach and the Avon rivermouth bar are two distinct, separately-named breaks that happen to sit 130 m apart."
+    },
+    {
+      "ids": [
+        "3601",
+        "43645"
+      ],
+      "note": "Boneyards is the reef on the northern corner of Croyde Bay; the bay itself is the separate beach break."
+    }
+  ]
+}

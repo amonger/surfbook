@@ -60,7 +60,7 @@ each judgement call. Nothing region-specific belongs in pipeline code.
 | `tiers` | `feature` (omit to scale), `standard: "rest"`, `gazetteer: false` |
 | `maps.coastlineBounds` | envelope to fetch coastline for |
 
-Devon currently: 23 located spots, 10 secret, 43 pages, no gazetteer.
+Devon currently: 23 located spots, 10 secret, 45 pages (incl. the two-page conditions lookup at the front), no gazetteer.
 
 ## Adding a spot from an archived page
 

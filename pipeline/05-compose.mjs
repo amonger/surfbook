@@ -272,6 +272,19 @@ function chunkBalanced(items, max) {
   return out;
 }
 
+/**
+ * The conditions lookup is a spread, pick grid on the left and the table on the
+ * right, so it adds two pages and leaves every later spread on the side of the
+ * fold it was already on. A region with no directions recorded at all gets
+ * neither page.
+ */
+function addConditions(add, chapters) {
+  const any = chapters.some((ch) => ch.spots.some((s) => s.swell.length || s.wind.length));
+  if (!any) return;
+  add('conditions-grid');
+  add('conditions-table');
+}
+
 function buildPlan(region, chapters, gazetteerPerPage = 4) {
   const pages = [];
   const add = (type, data = {}) => pages.push({ index: pages.length + 1, type, ...data });
@@ -281,6 +294,7 @@ function buildPlan(region, chapters, gazetteerPerPage = 4) {
   add('title');
   add('contents');
   add('region-intro');
+  addConditions(add, chapters);
 
   for (const ch of chapters) {
     add('chapter-opener', { chapter: ch.id });
@@ -357,6 +371,7 @@ function buildPlanWithShims(region, chapters, gazetteerPerPage = 4) {
   add('title');
   add('contents');
   add('region-intro');
+  addConditions(add, chapters);
 
   for (const ch of chapters) {
     add('chapter-opener', { chapter: ch.id });
@@ -401,6 +416,65 @@ function buildPlanWithShims(region, chapters, gazetteerPerPage = 4) {
 
   const spreadFaults = pages.filter((p) => p.type === 'feature-plate' && p.index % 2 !== 0);
   return { pages, spreadFaults };
+}
+
+// --- Conditions lookup -------------------------------------------------------
+
+/**
+ * The two pages at the front that answer "where should I go today?" from a
+ * forecast. Everything on them is decided here, by rule, so the templates only
+ * lay it out:
+ *
+ * - Directions are snapped to eight points by bearing, so a region recorded on
+ *   sixteen points still files every spot under a heading a forecast uses.
+ * - A swell window the aspect check marked suspect is not believed here either,
+ *   exactly as the compass rose on the spot's own page declines to draw it. Its
+ *   wind is still shown, again as on the rose.
+ * - The pick grid needs both halves of the question answered, so a spot enters
+ *   it only with a believed swell window *and* a recorded wind. Everything else
+ *   is still in the table, with whatever it does have.
+ * - Within a cell spots run in book order, which is page order.
+ */
+const POINTS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+const pointOf = (deg) => POINTS[Math.round((((deg % 360) + 360) % 360) / 45) % 8];
+
+function conditionsIndex(chapters) {
+  const rows = [];
+  for (const ch of chapters) {
+    for (const s of ch.spots) {
+      if (s.tier !== 'feature' && s.tier !== 'standard' && s.tier !== 'gazetteer') continue;
+      const trusted = s.exposure?.trustSwell ?? true;
+      const uniq = (list) => POINTS.filter((p) => list.some((x) => pointOf(x.deg) === p));
+      rows.push({
+        id: s.id,
+        chapter: ch.id,
+        swell: trusted ? uniq(s.swell) : [],
+        swellDoubted: !trusted && s.swell.length > 0,
+        wind: uniq(s.wind),
+        facing: s.aspect?.facing ?? null,
+        tide: s.facts.tide ?? null,
+      });
+    }
+  }
+
+  const grid = Object.fromEntries(POINTS.map((sw) => [sw, Object.fromEntries(POINTS.map((w) => [w, []]))]));
+  const inGrid = rows.filter((r) => r.swell.length && r.wind.length);
+  for (const r of inGrid) {
+    for (const sw of r.swell) for (const w of r.wind) grid[sw][w].push(r.id);
+  }
+
+  return {
+    points: POINTS,
+    rows,
+    grid,
+    counts: {
+      inGrid: inGrid.length,
+      noRecord: rows.filter((r) => !r.swell.length && !r.wind.length && !r.swellDoubted).length,
+      partial: rows.filter((r) => !inGrid.includes(r) && (r.swell.length || r.wind.length || r.swellDoubted)).length,
+      doubted: rows.filter((r) => r.swellDoubted).length,
+      fullestCell: Math.max(...POINTS.flatMap((sw) => POINTS.map((w) => grid[sw][w].length))),
+    },
+  };
 }
 
 // --- Region statistics -------------------------------------------------------
@@ -501,6 +575,7 @@ export async function compose(regionId) {
     unlocated,
     plan: plan.pages,
     stats: regionStats(spots, chapters),
+    conditions: conditionsIndex(chapters),
     coastline: data.coastline,
     islands: data.islands,
     places: data.places,
@@ -519,6 +594,9 @@ export async function compose(regionId) {
   for (const n of notes) log(`   ! ${n}`);
   if (shims.length) log(`   blank page inserted to align spread: ${shims.join(', ')}`);
   log(`\n   cover: ${cover ? `"${cover.image.title}" (${cover.spot.name})` : 'none'}`);
+  const cond = out.conditions.counts;
+  log(`   conditions: ${cond.inGrid} spots in the pick grid, ${cond.partial} partial, `
+    + `${cond.noRecord} with no directions, fullest cell ${cond.fullestCell}`);
   log(`   ${plan.pages.length} pages planned`);
   done(`-> ${path.relative('.', file)}`);
   return out;

@@ -403,10 +403,23 @@ export function contents(ctx) {
       </div>`
     : '';
 
+  // The conditions lookup is the one page a reader comes back to before every
+  // session, so it gets a line of its own above the chapters.
+  const lookup = (ctx.plan ?? []).find((pg) => pg.type === 'conditions-grid');
+  const lookupLine = lookup
+    ? `<div class="toc-line toc-line--lookup">
+        <span class="toc-line__name">Where to go today: swell and wind, spot by spot</span>
+        <span class="toc-line__dots"></span>
+        <span class="toc-line__tier">Lookup</span>
+        <span class="toc-line__page">${lookup.index}</span>
+      </div>`
+    : '';
+
   return `<section class="sheet sheet--pad">
     ${runhead(ctx.region.title)}
     <div class="label">Contents</div>
     <hr class="rule rule--heavy" style="margin:2mm 0 0">
+    ${lookupLine}
     <div class="contents-grid">${chapters}${back}</div>
     ${folio(ctx.pageNumber)}
   </section>`;
@@ -833,7 +846,129 @@ export function secretSpots(ctx, page) {
   </section>`;
 }
 
+// --- Conditions lookup -------------------------------------------------------
+// A spread at the front for reading a forecast against the book. Stage 05 has
+// already decided which spot goes in which cell; these only set it out.
+
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
+export function conditionsGrid(ctx) {
+  const { points, grid, counts, rows } = ctx.conditions;
+  const verso = ctx.pageNumber % 2 === 0;
+  const head = points.map((w) => `<th class="cond-grid__wind" scope="col">${w}</th>`).join('');
+  const body = points.map((sw) => {
+    const cells = points.map((w) => {
+      const ids = grid[sw][w];
+      const picks = ids.map((id) => {
+        const s = ctx.byId.get(id);
+        return `<span class="pick">${esc(s.name)}<span class="pick__page">${ctx.pageOf.get(id) ?? ''}</span></span>`;
+      }).join('');
+      return `<td class="${ids.length ? '' : 'is-empty'}">${picks}</td>`;
+    }).join('');
+    return `<tr><th class="cond-grid__swell" scope="row">${sw}</th>${cells}</tr>`;
+  }).join('');
+
+  const left = rows.length - counts.inGrid;
+  return `<section class="sheet ${verso ? 'sheet--pad-verso' : 'sheet--pad'}">
+    ${runhead(ctx.region.title, verso ? 'left' : 'right')}
+    <div class="cond">
+      <div class="cond__head">
+        <div>
+          <div class="label">Where to go today</div>
+          <hr class="rule rule--heavy" style="margin:2mm 0 3mm">
+          <h3 class="cond__title">Swell and wind</h3>
+        </div>
+        <p class="cond__intro">Find the forecast swell direction down the left and the wind along the top.
+        Where the two cross are the spots that want both, each with the page it is on. The wind given
+        for a spot is the one it is best in, which is usually offshore.</p>
+      </div>
+      <table class="cond-grid">
+        <thead><tr><th class="cond-grid__corner"><span>Swell from</span><span>Wind from</span></th>${head}</tr></thead>
+        <tbody>${body}</tbody>
+      </table>
+      <p class="cond__foot">Directions are where the swell and wind come from, on eight points.
+      ${counts.inGrid} spots have both on record and appear above.${left
+        ? ` The other ${plural(left, 'is', 'are')} in the table opposite with whatever ${left === 1 ? 'its record holds' : 'their records hold'}.`
+        : ''} Direction is only the start: tide, size and the notes on each spot's page still decide the day.</p>
+    </div>
+    ${folio(ctx.pageNumber, verso ? 'left' : 'right')}
+  </section>`;
+}
+
+export function conditionsTable(ctx) {
+  const { points, rows, counts } = ctx.conditions;
+  const verso = ctx.pageNumber % 2 === 0;
+  const span = points.length;
+
+  const marks = (list, cls) => points
+    .map((p) => `<td class="cond-table__dir${list.includes(p) ? ` is-${cls}` : ''}">${list.includes(p) ? '<i></i>' : ''}</td>`)
+    .join('');
+  const gap = (text) => `<td class="cond-table__none" colspan="${span}">${esc(text)}</td>`;
+
+  const body = ctx.chapters.map((ch) => {
+    const mine = rows.filter((r) => r.chapter === ch.id);
+    if (!mine.length) return '';
+    const lines = mine.map((r) => {
+      const s = ctx.byId.get(r.id);
+      const page = ctx.pageOf.get(r.id) ?? '';
+      let swell;
+      if (r.swell.length) swell = marks(r.swell, 'swell');
+      else if (r.swellDoubted) swell = gap(`Record doubted — see page ${page}`);
+      else swell = gap('Not recorded');
+      const wind = r.wind.length ? marks(r.wind, 'wind') : gap('Not recorded');
+      return `<tr>
+        <th class="cond-table__name" scope="row">${esc(s.name)}</th>
+        <td class="cond-table__facing">${esc(r.facing ?? '')}</td>
+        ${swell}
+        ${wind}
+        <td class="cond-table__tide">${esc(r.tide ?? '')}</td>
+        <td class="cond-table__page">${page}</td>
+      </tr>`;
+    }).join('');
+    return `<tr class="cond-table__chapter"><th colspan="${span * 2 + 4}">${esc(ch.title)}</th></tr>${lines}`;
+  }).join('');
+
+  const dirHead = points.map((p) => `<th class="cond-table__pt">${p}</th>`).join('');
+  return `<section class="sheet ${verso ? 'sheet--pad-verso' : 'sheet--pad'}">
+    ${runhead(ctx.region.title, verso ? 'left' : 'right')}
+    <div class="cond">
+      <div class="cond__head">
+        <div>
+          <div class="label">Every spot at a glance</div>
+          <hr class="rule rule--heavy" style="margin:2mm 0 3mm">
+          <h3 class="cond__title">What each spot wants</h3>
+        </div>
+        <p class="cond__intro">The same records, spot by spot and in book order: the way each break
+        faces, the swell it works on, the wind that suits it and the tide it prefers.</p>
+      </div>
+      <table class="cond-table">
+        <thead>
+          <tr class="cond-table__group">
+            <th></th><th></th>
+            <th colspan="${span}" class="is-swell">Swell from</th>
+            <th colspan="${span}" class="is-wind">Wind from</th>
+            <th></th><th></th>
+          </tr>
+          <tr>
+            <th class="cond-table__name">Spot</th><th>Faces</th>
+            ${dirHead}${dirHead}
+            <th class="cond-table__tide">Tide</th><th class="cond-table__page">Page</th>
+          </tr>
+        </thead>
+        <tbody>${body}</tbody>
+      </table>
+      ${counts.doubted
+        ? `<p class="cond__foot">Where a spot's recorded swell points away from the way it faces, the record
+        is not believed and the spot is left out of the grid; its own page explains.</p>`
+        : ''}
+    </div>
+    ${folio(ctx.pageNumber, verso ? 'left' : 'right')}
+  </section>`;
+}
+
 export const TEMPLATES = {
+  'conditions-grid': conditionsGrid,
+  'conditions-table': conditionsTable,
   cover,
   'half-title': halfTitle,
   title,

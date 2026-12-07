@@ -774,3 +774,117 @@ p:last-child { margin-bottom: 0; }
   color: var(--ink-faint);
   max-width: 150mm;
 }
+
+/* --- Conditions lookup --------------------------------------------------- */
+/* A spread at the front: the pick grid on the verso, the spot-by-spot table
+   on the recto. Both are tables because they are read as tables: along a row,
+   down a column, and across to where the two meet. */
+
+.toc-line--lookup { margin-top: 5mm; font-size: 9.4pt; font-style: italic; border-bottom: 0; }
+.toc-line--lookup + .contents-grid { margin-top: 6mm; }
+
+.cond { height: 100%; display: flex; flex-direction: column; }
+.cond__head {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 12mm;
+  align-items: end;
+  margin-bottom: 4mm;
+}
+.cond__title { font-size: 22pt; font-weight: 300; letter-spacing: -0.02em; }
+.cond__intro { font-size: 8.6pt; font-style: italic; line-height: 1.5; color: var(--ink-soft); }
+.cond__foot { font-size: 7.2pt; font-style: italic; line-height: 1.45; color: var(--ink-faint); margin-top: auto; padding-top: 3mm; }
+
+/* Pick grid */
+.cond-grid {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-family: var(--sans);
+}
+.cond-grid th {
+  font-size: 7.4pt;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.cond-grid__corner {
+  width: 15mm;
+  position: relative;
+  height: 9mm;
+  border-bottom: 1.2pt solid var(--ink);
+  font-size: 5.6pt !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.cond-grid__corner span { position: absolute; }
+.cond-grid__corner span:first-child { left: 0; bottom: 1mm; color: var(--sea); }
+.cond-grid__corner span:last-child { right: 1.5mm; top: 0.5mm; color: var(--accent); }
+.cond-grid__wind {
+  color: var(--accent);
+  text-align: left;
+  padding: 0 1.5mm 1.2mm;
+  vertical-align: bottom;
+  border-bottom: 1.2pt solid var(--ink);
+  border-left: 0.3pt solid var(--rule);
+}
+.cond-grid__swell {
+  color: var(--sea);
+  text-align: left;
+  vertical-align: top;
+  padding: 1.4mm 0 1.4mm;
+  border-bottom: 0.3pt solid var(--rule);
+}
+.cond-grid td {
+  vertical-align: top;
+  padding: 1.4mm 1.5mm 1.6mm;
+  border-bottom: 0.3pt solid var(--rule);
+  border-left: 0.3pt solid var(--rule);
+  font-size: 7.1pt;
+  line-height: 1.3;
+}
+.cond-grid td.is-empty { background: rgba(200, 191, 176, 0.13); }
+.pick { display: flex; justify-content: space-between; gap: 1.2mm; color: var(--ink); }
+.pick__page { color: var(--ink-faint); font-size: 6.4pt; }
+
+/* Spot-by-spot table */
+.cond-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--sans);
+  font-size: 7.4pt;
+}
+.cond-table th { font-weight: 600; text-align: left; }
+.cond-table thead th {
+  font-size: 6pt;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  padding: 0 1mm 1mm;
+  border-bottom: 1.2pt solid var(--ink);
+}
+.cond-table thead .cond-table__group th { border-bottom: 0; padding-bottom: 0.6mm; }
+.cond-table__group .is-swell { color: var(--sea); text-align: center; border-bottom: 0.6pt solid var(--sea) !important; }
+.cond-table__group .is-wind { color: var(--accent); text-align: center; border-bottom: 0.6pt solid var(--accent) !important; }
+.cond-table thead .cond-table__pt { text-align: center; padding: 0 0 1mm; width: 6.2mm; letter-spacing: 0.02em; }
+.cond-table td, .cond-table tbody th {
+  padding: 0.75mm 1mm;
+  border-bottom: 0.3pt solid rgba(200, 191, 176, 0.6);
+  vertical-align: middle;
+}
+.cond-table__chapter th {
+  font-family: var(--serif);
+  font-size: 9.6pt;
+  font-weight: 500;
+  padding: 2.4mm 1mm 0.8mm !important;
+  border-bottom: 0.6pt solid var(--ink) !important;
+}
+.cond-table__name { font-family: var(--serif); font-weight: 500 !important; font-size: 8.4pt; white-space: nowrap; }
+.cond-table__facing { color: var(--ink-soft); }
+.cond-table__tide { color: var(--ink-soft); white-space: nowrap; }
+.cond-table__page { text-align: right !important; color: var(--ink-soft); }
+.cond-table__dir { text-align: center; padding: 0 !important; }
+.cond-table__dir i { display: inline-block; width: 2.6mm; height: 2.6mm; vertical-align: middle; }
+.cond-table__dir.is-swell i { background: var(--sea); opacity: 0.85; }
+.cond-table__dir.is-wind i { background: var(--accent); border-radius: 50%; }
+.cond-table__none { text-align: center; font-style: italic; font-family: var(--serif); font-size: 7pt; color: var(--ink-faint); }
